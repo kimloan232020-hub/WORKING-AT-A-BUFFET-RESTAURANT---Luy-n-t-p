@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buffet Restaurant – Skills Practice</title>
+<style>
+:root{--bg:#f2f6f4;--fg:#14312b;--cd:#fff;--mu:#5d6f6a;--ac:#0f766e;--ac2:#e0f2ef;--am:#b45309;--bd:#d5e0dc;--ok:#15803d;--bad:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a18;--fg:#e4efec;--cd:#172623;--mu:#93a8a2;--ac:#2dd4bf;--ac2:#173a35;--am:#fbbf24;--bd:#27403b;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a18;--fg:#e4efec;--cd:#172623;--mu:#93a8a2;--ac:#2dd4bf;--ac2:#173a35;--am:#fbbf24;--bd:#27403b;--ok:#4ade80;--bad:#f87171}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cd);z-index:10}
+header{max-width:820px;margin:0 auto;padding:28px 16px 12px}
+h1{font:700 clamp(26px,5vw,38px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.01em}
+.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--mu)}
+.meta input{border:0;border-bottom:1px solid var(--mu);background:transparent;color:var(--fg);font:inherit;width:180px;padding:2px 4px}
+.ctl{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--cd);border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:8px 12px;font-size:14px}
+.ctl nav a{color:var(--ac);text-decoration:none;font-weight:600;margin-right:10px}
+.ctl select,.ctl label{font:inherit}
+.ctl select{max-width:200px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:3px}
+.sw{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600}
+main{max-width:820px;margin:0 auto;padding:8px 16px 48px}
+h2{font:700 24px/1.2 Georgia,serif;margin:36px 0 4px;color:var(--ac)}
+.ex{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:16px 18px;margin:16px 0}
+h3{margin:0 0 4px;font-size:18px}
+h4{margin:18px 0 4px;font-size:16px;color:var(--am)}
+.ins{margin:0 0 10px;color:var(--mu)}
+.vi{display:none;color:var(--am);font-style:italic}
+body.sv .vi,.vi.on{display:block}
+.vi.off{display:none!important}
+.vi.on,body.sv .vi{margin:2px 0 6px}
+button{font:inherit;cursor:pointer}
+.tv{border:1px solid var(--bd);background:var(--ac2);color:var(--ac);border-radius:5px;font-size:11px;font-weight:700;padding:0 5px;margin-left:4px;vertical-align:middle}
+.sp{border:0;background:var(--ac2);border-radius:50%;width:28px;height:28px;margin-left:4px;vertical-align:middle;font-size:14px}
+.pb,.bar button,.tg{border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:8px;padding:4px 12px;font-weight:600;margin:0 6px 6px 0}
+.pb{background:var(--ac);color:var(--cd)}
+.bar{margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd)}
+.it{display:flex;gap:8px;padding:8px 0 8px 10px;border-left:3px solid transparent}
+.it.ok{border-left-color:var(--ok)}.it.bad{border-left-color:var(--bad)}
+.n{color:var(--mu);min-width:1.6em}.bd{flex:1}
+.q{margin:0}
+.o{display:flex;flex-direction:column;gap:2px;margin:4px 0}
+.o label{cursor:pointer}
+.in{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:3px 8px;margin:2px 4px;max-width:100%}
+textarea.in{display:block;width:100%;margin:6px 0 0}
+input.in[size="40"]{width:100%;margin:6px 0 0}
+.fb{font-weight:700;margin-left:6px}
+.ok .fb{color:var(--ok)}.bad .fb{color:var(--bad)}
+.rev{display:none;color:var(--ok);margin-top:4px}
+.rev.show{display:block}
+.wb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.wb span{background:var(--ac2);border-radius:14px;padding:1px 12px;font-weight:600}
+.ps p{margin:0 0 10px}
+.pl{margin:6px 0}
+.pl .rev p{margin:2px 0}
+.sit{background:var(--ac2);border-radius:8px;padding:8px 12px;margin-bottom:6px}
+.tx{width:100%;min-height:130px}
+@media(max-width:520px){.ctl{font-size:13px}.ex{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Buffet Restaurant – Skills Practice</h1>
+<div class="meta"><span>Name: <input aria-label="Name"></span><span>Date: <input aria-label="Date"></span></div>
+</header>
+<div class="ctl">
+<nav><a href="#p1">Listening</a><a href="#p2">Reading</a><a href="#p3">Writing</a><a href="#p4">Speaking</a></nav>
+<label class="sw"><input type="checkbox" id="sv"> Hiện bản dịch</label>
+<label>Giọng: <select id="vs"></select></label>
+<label>Tốc độ: <select id="rt"><option value=".75">Chậm</option><option value=".9" selected>Vừa</option><option value="1">Thường</option></select></label>
+</div>
+<main id="app"></main>
+<script>
+const m=(q,vi,o,a)=>({t:"mcq",q,vi,o,a}),tf=(q,vi,a)=>({t:"tf",q,vi,a}),g=(q,a,vi,L)=>({t:"gap",q,a,vi,L}),od=(q,a,vi)=>({t:"ord",q,a,vi}),tr=(q,a)=>({t:"tr",q,a}),an=(q,vi,a)=>({t:"ans",q,vi,a}),w=(q,vi)=>({t:"w",q,vi}),qr=(q,a)=>({t:"qr",q,a});
+const BK=["Here you are.","We’re preparing more.","May I take it?","Please use the tongs.","You can serve yourself.","About five minutes."];
+const P=[
+{id:"p1",h:"Part 1. Listening",hv:"Luyện nghe",ex:[
+{h:"Exercise 1. Listen and choose the correct answer",hv:"Bài 1. Nghe và chọn đáp án đúng",ins:"Listen to your teacher and choose A, B or C.",iv:"Nghe giáo viên đọc và chọn A, B hoặc C.",
+play:[["Guest","Excuse me. Could I have a clean plate, please?","Xin lỗi. Cho tôi xin một chiếc đĩa sạch được không?"],["Staff","Of course. I’ll bring you a clean plate.","Dĩ nhiên rồi. Tôi sẽ mang cho quý khách một chiếc đĩa sạch."],["Guest","Thank you. Where is the drink station?","Cảm ơn. Quầy đồ uống ở đâu vậy?"],["Staff","It’s next to the salad bar.","Nó ở cạnh quầy salad."],["Guest","Thanks. Oh, there’s no more fried rice.","Cảm ơn. À, hết cơm chiên rồi."],["Staff","I’m sorry. The fried rice is finished. We’re preparing more food. It will be ready in five minutes.","Xin lỗi quý khách. Cơm chiên đã hết. Chúng tôi đang chuẩn bị thêm thức ăn. Sẽ sẵn sàng sau 5 phút nữa."],["Guest","How long do I have for the buffet?","Tôi có bao lâu để dùng buffet?"],["Staff","You have ninety minutes.","Quý khách có 90 phút."],["Guest","Okay. Thank you.","Vâng. Cảm ơn."]],
+items:[m("What does the guest want?","Khách muốn gì?",["Some more rice","Some more soup","A clean plate"],2),m("What is the guest looking for?","Khách đang tìm gì?",["The dessert station","The drink station","The salad bar"],1),m("What is the problem?","Vấn đề là gì?",["The chicken is cold.","The fried rice is finished.","The soup is too spicy."],1),m("How long does the guest have for the buffet?","Khách có bao lâu để dùng buffet?",["60 minutes","90 minutes","120 minutes"],1),m("What does the staff want to do?","Nhân viên muốn làm gì?",["Take the guest’s plate","Bring some drinks","Prepare more food"],2)]},
+{h:"Exercise 2. Listen and complete",hv:"Bài 2. Nghe và điền từ",ins:"Listen to the conversation and fill in the missing words.",iv:"Nghe hội thoại và điền các từ còn thiếu.",wb:["plate","tongs","five","more","using"],
+items:[g("Please use the __ to take the food.","tongs","Vui lòng dùng kẹp để gắp thức ăn.",1),g("We’re preparing __ food.","more","Chúng tôi đang chuẩn bị thêm thức ăn.",1),g("It will be ready in __ minutes.","five","Sẽ sẵn sàng sau 5 phút nữa.",1),g("Are you still __ this plate?","using","Quý khách còn dùng đĩa này không?",1),g("I’ll bring you a clean __.","plate","Tôi sẽ mang cho quý khách một chiếc đĩa sạch.",1)]},
+{h:"Exercise 3. Listen and answer",hv:"Bài 3. Nghe và trả lời",ins:"Listen to the passage and answer the questions.",iv:"Nghe đoạn văn và trả lời các câu hỏi.",
+play:[["Narrator","A guest is at a buffet restaurant. He wants some more soup, but the soup tray is empty. The staff says, “I’m sorry. We’re preparing more soup. It will be ready in five minutes.” The guest says, “Okay. Thank you.”","Một vị khách đang ở nhà hàng buffet. Anh ấy muốn lấy thêm súp nhưng khay súp đã hết. Nhân viên nói: “Xin lỗi quý khách. Chúng tôi đang chuẩn bị thêm súp. Sẽ sẵn sàng sau 5 phút nữa.” Vị khách nói: “Vâng. Cảm ơn.”"]],
+items:[an("Where is the guest?","Khách đang ở đâu?","At a buffet restaurant."),an("What does the guest want to eat?","Khách muốn ăn gì?","Some more soup."),an("What does the staff say about the food?","Nhân viên nói gì về món ăn?","They’re preparing more soup."),an("How long will the guest wait?","Khách sẽ chờ bao lâu?","Five minutes."),an("What does the guest say at the end?","Khách nói gì ở cuối?","Okay. Thank you.")]}
+]},
+{id:"p2",h:"Part 2. Reading",hv:"Luyện đọc",ex:[
+{h:"Exercise 1. Read the passage",hv:"Bài 1. Đọc đoạn văn",title:"A Visit to a Buffet Restaurant",
+pass:[["Today, Anna goes to a buffet restaurant with her friend. The restaurant is very busy. There are many kinds of food, such as fried rice, grilled chicken, seafood, salad and desserts.","Hôm nay, Anna đi đến một nhà hàng buffet cùng bạn. Nhà hàng rất đông khách. Có nhiều loại món ăn, như cơm chiên, gà nướng, hải sản, salad và các món tráng miệng."],["A staff member explains how the buffet works. Guests can serve themselves and choose any food they like. They can also go back for more food.","Một nhân viên giải thích cách buffet hoạt động. Khách có thể tự phục vụ và chọn bất kỳ món nào họ thích. Họ cũng có thể quay lại lấy thêm thức ăn."],["Anna takes some rice and chicken. Then she wants some soup, but the soup tray is empty.","Anna lấy một ít cơm và gà. Sau đó cô ấy muốn lấy súp, nhưng khay súp đã hết."],["She asks a staff member about it. The staff says, “I’m sorry. We’re preparing more soup. It will be ready in five minutes.”","Cô ấy hỏi một nhân viên về chuyện đó. Nhân viên nói: “Xin lỗi quý khách. Chúng tôi đang chuẩn bị thêm súp. Sẽ sẵn sàng sau 5 phút nữa.”"],["Anna waits for a few minutes. After eating, she asks for another clean plate.","Anna chờ vài phút. Sau khi ăn xong, cô ấy xin thêm một chiếc đĩa sạch khác."],["She enjoys her meal and has a great time at the restaurant.","Cô ấy thưởng thức bữa ăn và có khoảng thời gian tuyệt vời ở nhà hàng."]]},
+{h:"Exercise 2. True or False?",hv:"Bài 2. Đúng hay Sai?",ins:"Write T (True) or F (False).",iv:"Chọn T (Đúng) hoặc F (Sai).",
+items:[tf("Anna goes to the buffet restaurant alone.","Anna đến nhà hàng buffet một mình.","F"),tf("The restaurant has many kinds of food.","Nhà hàng có nhiều loại món ăn.","T"),tf("Guests can serve themselves.","Khách có thể tự phục vụ.","T"),tf("Anna cannot go back for more food.","Anna không thể quay lại lấy thêm thức ăn.","F"),tf("The soup is ready immediately.","Súp sẵn sàng ngay lập tức.","F"),tf("Anna enjoys her meal.","Anna thưởng thức bữa ăn của mình.","T")]},
+{h:"Exercise 3. Answer the questions",hv:"Bài 3. Trả lời câu hỏi",
+items:[an("Who does Anna go to the restaurant with?","Anna đi đến nhà hàng cùng ai?","With her friend."),an("What food can guests find at the restaurant?","Khách có thể tìm thấy những món ăn nào ở nhà hàng?","Fried rice, grilled chicken, seafood, salad and desserts."),an("What does the staff explain?","Nhân viên giải thích điều gì?","How the buffet works."),an("What does Anna want after eating rice and chicken?","Anna muốn gì sau khi ăn cơm và gà?","She wants some soup."),an("How long will it take to prepare more soup?","Mất bao lâu để chuẩn bị thêm súp?","Five minutes."),an("What does Anna ask for after eating?","Anna xin gì sau khi ăn?","Another clean plate.")]},
+{h:"Exercise 4. Find words in the passage",hv:"Bài 4. Tìm từ trong đoạn văn",ins:"Find the English words or phrases that mean:",iv:"Tìm các từ hoặc cụm từ tiếng Anh có nghĩa là:",
+items:[g("Nhà hàng rất đông khách:","the restaurant is very busy|very busy"),g("Tự phục vụ:","serve themselves|serve yourself"),g("Quay lại lấy thêm:","go back for more food|go back for more"),g("Khay súp:","the soup tray|soup tray"),g("Chuẩn bị thêm:","preparing more|preparing more soup|we’re preparing more soup"),g("Một chiếc đĩa sạch:","another clean plate|a clean plate|clean plate")]}
+]},
+{id:"p3",h:"Part 3. Writing",hv:"Luyện viết",ex:[
+{h:"Exercise 1. Put the words in the correct order",hv:"Bài 1. Sắp xếp các từ đúng thứ tự",ins:"Arrange the words to make correct sentences.",iv:"Sắp xếp các từ để tạo thành câu đúng.",
+items:[od("yourself / can / You / serve","You can serve yourself.","Quý khách có thể tự phục vụ."),od("use / Please / tongs / the","Please use the tongs.","Vui lòng dùng kẹp gắp."),od("more / like / Would / rice / some / you","Would you like some more rice?","Quý khách có muốn thêm cơm không?"),od("preparing / We’re / food / more","We’re preparing more food.","Chúng tôi đang chuẩn bị thêm thức ăn."),od("using / this / still / Are / plate / you","Are you still using this plate?","Quý khách còn dùng đĩa này không?"),od("minutes / ready / five / in / be / will / It","It will be ready in five minutes.","Sẽ sẵn sàng sau 5 phút nữa.")]},
+{h:"Exercise 2. Complete the sentences",hv:"Bài 2. Hoàn thành câu",ins:"Use your own ideas to complete the sentences.",iv:"Dùng ý tưởng của riêng em để hoàn thành các câu.",
+items:[w("You can serve yourself at __.","Quý khách có thể tự phục vụ ở ____."),w("Please use __ to take the food.","Vui lòng dùng ____ để gắp thức ăn."),w("Would you like some more __?","Quý khách có muốn thêm ____ không?"),w("We’re preparing more __.","Chúng tôi đang chuẩn bị thêm ____."),w("It will be ready in __ minutes.","Sẽ sẵn sàng sau ____ phút."),w("Are you still using __?","Quý khách còn dùng ____ không?"),w("You have __ minutes for the buffet.","Quý khách có ____ phút cho bữa buffet.")]},
+{h:"Exercise 3. Translate into English",hv:"Bài 3. Dịch sang tiếng Anh",
+items:[tr("Quý khách có thể tự lấy thức ăn.","You can serve yourself."),tr("Vui lòng sử dụng kẹp gắp thức ăn.","Please use the tongs."),tr("Quý khách có muốn thêm một ít cơm không?","Would you like some more rice?"),tr("Chúng tôi đang chuẩn bị thêm súp.","We’re preparing more soup."),tr("Món ăn sẽ sẵn sàng trong 10 phút.","It will be ready in ten minutes."),tr("Quý khách còn sử dụng chiếc đĩa này không?","Are you still using this plate?"),tr("Tôi có thể lấy chiếc đĩa này đi không?","May I take this plate?"),tr("Quý khách có thể quay lại lấy thêm thức ăn.","You can go back for more food.")]},
+{h:"Exercise 4. Complete the dialogue",hv:"Bài 4. Hoàn thành hội thoại",sit:["A guest wants some more food, but the food tray is empty.","Khách muốn lấy thêm thức ăn nhưng khay thức ăn đã hết."],
+dl:[{lines:[["Guest","Excuse me. Can I have some more chicken?","Xin lỗi. Cho tôi lấy thêm gà được không?"],["Staff","I’m sorry. ","Xin lỗi quý khách. Khay đã hết.","The tray is empty."],["Guest","Is there any more?","Còn nữa không?"],["Staff","","Có, chúng tôi đang chuẩn bị thêm.","Yes, we’re preparing more."],["Guest","How long will it take?","Mất bao lâu vậy?"],["Staff","","Sẽ sẵn sàng sau khoảng năm phút.","It will be ready in five minutes."],["Guest","Okay. Thank you.","Vâng. Cảm ơn."],["Staff","","Không có gì. Chúc quý khách ngon miệng!","You’re welcome. Enjoy your meal!"]]}]},
+{h:"Exercise 5. Write a short paragraph",hv:"Bài 5. Viết đoạn văn ngắn",sit:["Topic: Working at a Buffet Restaurant","Chủ đề: Làm việc tại nhà hàng buffet"],ins:"Write 6–8 sentences about working at a buffet restaurant. You can use these questions:",iv:"Viết 6–8 câu về việc làm tại nhà hàng buffet. Em có thể dùng các câu hỏi gợi ý sau:",
+hint:[["What can guests do at a buffet restaurant?","Khách có thể làm gì ở nhà hàng buffet?"],["What food can guests find there?","Khách có thể tìm thấy những món ăn nào ở đó?"],["What utensils can guests use?","Khách có thể dùng những dụng cụ nào?"],["What can you say when a food tray is empty?","Em có thể nói gì khi khay thức ăn đã hết?"],["How can you help guests?","Em có thể giúp khách bằng cách nào?"],["What do you say when you want to clear a plate?","Em nói gì khi muốn dọn đĩa?"]]}
+]},
+{id:"p4",h:"Part 4. Speaking",hv:"Luyện nói",ex:[
+{h:"Exercise 3. Complete the dialogues",hv:"Bài 3. Hoàn thành các đoạn hội thoại",ins:"Complete the dialogues using the words and phrases in the box.",iv:"Hoàn thành các đoạn hội thoại bằng các từ và cụm từ trong khung.",bank:BK,
+dl:[{h:"Dialogue A. Taking food",lines:[["Customer","Can I take some chicken?","Tôi lấy một ít gà được không?"],["Staff","Of course. ","Dĩ nhiên rồi. Đây ạ.","Here you are."],["Customer","Okay. Thank you.","Vâng. Cảm ơn."],["Staff","You’re welcome!","Không có gì!"]]},
+{h:"Dialogue B. Using the utensils",lines:[["Customer","Can I use my fork to take the food?","Tôi dùng nĩa của mình để gắp thức ăn được không?"],["Staff","","Vui lòng dùng kẹp gắp.","Please use the tongs."],["Customer","Okay. Thank you.","Vâng. Cảm ơn."]]},
+{h:"Dialogue C. Food is finished",lines:[["Customer","Excuse me. There’s no more soup.","Xin lỗi. Hết súp rồi."],["Staff","I’m sorry. ","Xin lỗi quý khách. Chúng tôi đang chuẩn bị thêm.","We’re preparing more."],["Customer","How long will it take?","Mất bao lâu vậy?"],["Staff","","Khoảng năm phút.","About five minutes."]]},
+{h:"Dialogue D. Clearing the plate",lines:[["Staff","Are you still using this plate?","Quý khách còn dùng đĩa này không?"],["Customer","No, I’m not.","Không, tôi không dùng nữa."],["Staff","","Tôi lấy đĩa đi được không ạ?","May I take it?"],["Customer","Sure.","Dĩ nhiên."]]},
+{h:"Dialogue E. Self-service",lines:[["Customer","Do you serve the food at the table?","Nhà hàng có phục vụ thức ăn tại bàn không?"],["Staff","No, it’s a self-service buffet. ","Không, đây là buffet tự phục vụ. Quý khách có thể tự lấy.","You can serve yourself."]]}]},
+{h:"Exercise 6. Quick response challenge",hv:"Bài 6. Thử thách phản xạ nhanh",ins:"Your teacher reads the Vietnamese situation. Respond in English without looking at the sample answers.",iv:"Giáo viên đọc tình huống bằng tiếng Việt. Hãy đáp lại bằng tiếng Anh, không nhìn đáp án mẫu.",
+items:[qr("Mời khách tự lấy thức ăn.","You can serve yourself."),qr("Hướng dẫn khách dùng kẹp gắp.","Please use the tongs."),qr("Hỏi khách có muốn thêm cơm không.","Would you like some more rice?"),qr("Khách hỏi có thể lấy thêm thức ăn không.","Yes, you can go back for more."),qr("Báo khay thức ăn đã hết.","I’m sorry. The tray is empty."),qr("Báo đang chuẩn bị thêm thức ăn.","We’re preparing more food."),qr("Thông báo món sẽ sẵn sàng trong 5 phút.","It will be ready in five minutes."),qr("Hỏi khách còn dùng đĩa không.","Are you still using this plate?"),qr("Xin phép lấy đĩa đi.","May I take this plate?"),qr("Hỏi khách có muốn đĩa sạch không.","Would you like a clean plate?")]}
+]}
+];
+const A=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const SP=t=>`<button class="sp" data-s="${A(t)}" title="Nghe" aria-label="Nghe">🔊</button>`;
+const VI=t=>t?`<button class="tv" title="Hiện/ẩn bản dịch">VI</button><span class="vi">${t}</span>`:"";
+const inp=z=>`<input class="in" size="${z}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+const S=[];let uid=0;
+const R=(show,post)=>show!=null&&show!==""?`<div class="rev">✔ <b>${show}</b> ${post?SP(post):""}</div>`:"";
+function item(x,i,ex){
+ const id="q"+(uid++),T=x.t;let b="",k=0,mm="x",a=x.a??"",show=x.a,post=null;
+ if(T=="mcq"){b=`<p class="q">${x.q}${SP(x.q)}${VI(x.vi)}</p><div class="o">${x.o.map((o,j)=>`<label><input type="radio" name="${id}" value="${j}"> <b>${"ABC"[j]}.</b> ${o}</label>`).join("")}</div>`;k=1;show="ABC"[a]+". "+x.o[a]}
+ else if(T=="tf"){b=`<p class="q">${x.q}${SP(x.q)}${VI(x.vi)}</p><div class="o"><label><input type="radio" name="${id}" value="T"> T (True)</label><label><input type="radio" name="${id}" value="F"> F (False)</label></div>`;k=1}
+ else if(T=="gap"||T=="w"){const p=x.q.split("__");b=`<p class="q">${p[0]}${inp(T=="w"?16:9)}${p[1]??""}${x.L?SP(x.q.replace("__",a)):""}${VI(x.vi)}</p>`;if(T=="gap"){k=1;mm="t";show=a.split("|")[0];if(p.length>1)post=x.q.replace("__",show)}else show=null}
+ else if(T=="ord"){b=`<p class="q">${x.q}</p>${inp(40)}${VI(x.vi)}`;k=1;mm="t";post=a}
+ else if(T=="tr"){b=`<p class="q">${x.q}</p><textarea class="in" rows="2"></textarea>`;post=a}
+ else if(T=="ans"){b=`<p class="q">${x.q}${SP(x.q)}${VI(x.vi)}</p><textarea class="in" rows="2"></textarea>`;post=a}
+ else if(T=="qr"){b=`<p class="q">${x.q}</p><button class="tg">Xem gợi ý</button>`;post=a}
+ else if(T=="ln"){const sel=ex.bank?`<select class="in"><option value="">…</option>${ex.bank.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select>`:inp(30);if(ex.bank){a=String(ex.bank.indexOf(x.g));k=1}
+  b=`<p class="q"><b>${x.s}:</b> ${x.pre}${sel}${VI(x.vi)}</p>`;show=x.g;post=x.pre+x.g}
+ return `<div class="it" data-k="${k}" data-m="${mm}" data-a="${A(a)}">${i!=null?`<span class="n">${i+1}.</span>`:""}<div class="bd">${b}<span class="fb"></span>${R(show,post)}</div></div>`
+}
+function exer(ex){
+ let h=`<section class="ex"><h3>${ex.h}${VI(ex.hv)}</h3>`;
+ if(ex.title)h+=`<h4>${ex.title}</h4>`;
+ if(ex.sit)h+=`<p class="sit"><b>${ex.sit[0]}</b>${VI(ex.sit[1])}</p>`;
+ if(ex.ins)h+=`<p class="ins">${ex.ins}${VI(ex.iv)}</p>`;
+ const wb=ex.bank||ex.wb;if(wb)h+=`<div class="wb"><b>Word bank:</b>${wb.map(x=>`<span>${x}</span>`).join("")}</div>`;
+ if(ex.play){S.push(ex.play.map(l=>[l[1],l[0]=="Staff"?1:0]));h+=`<div class="pl"><button class="pb" data-p="${S.length-1}">▶ Nghe</button><button class="tg">Xem lời thoại</button><div class="rev">${ex.play.map(l=>`<p><b>${l[0]}:</b> ${l[1]}${VI(l[2])}</p>`).join("")}</div></div>`}
+ if(ex.pass){S.push(ex.pass.map(p=>[p[0],0]));h+=`<div class="ps"><button class="pb" data-p="${S.length-1}">▶ Đọc cả bài</button>${ex.pass.map(p=>`<p>${p[0]}${SP(p[0])}${VI(p[1])}</p>`).join("")}</div>`}
+ if(ex.hint)h+=`<div>${ex.hint.map((x,i)=>`<p class="q">${i+1}. ${x[0]}${SP(x[0])}${VI(x[1])}</p>`).join("")}</div><textarea class="in tx" aria-label="Your paragraph"></textarea>`;
+ if(ex.items)h+=ex.items.map((x,i)=>item(x,i,ex)).join("");
+ if(ex.dl)h+=ex.dl.map(d=>(d.h?`<h4>${d.h}</h4>`:"")+d.lines.map(l=>l.length==4?item({t:"ln",s:l[0],pre:l[1],vi:l[2],g:l[3]},null,ex):`<div class="it"><div class="bd"><p class="q"><b>${l[0]}:</b> ${l[1]}${SP(l[1])}${VI(l[2])}</p></div></div>`).join("")).join("");
+ if(/class="rev"/.test(h))h+=`<div class="bar">${/data-k="1"/.test(h)?`<button data-act="chk">Kiểm tra</button>`:""}<button data-act="rev">Xem / ẩn đáp án</button><button data-act="rst">Làm lại</button></div>`;
+ return h+"</section>"
+}
+document.getElementById("app").innerHTML=P.map(p=>`<h2 id="${p.id}">${p.h}${VI(p.hv)}</h2>`+p.ex.map(exer).join("")).join("");
+const nz=s=>s.toLowerCase().replace(/['’.,?!]/g,"").replace(/\s+/g," ").trim();
+const val=it=>{const r=it.querySelector("input:checked");if(r)return r.value;const f=it.querySelector("input.in,select,textarea");return f?f.value:""};
+function chk(it){if(it.dataset.k!="1")return;let v=val(it),a=it.dataset.a,ok;
+ if(it.dataset.m=="t"){v=nz(v);ok=v!==""&&a.split("|").some(x=>nz(x)==v)}else ok=v!==""&&v==a;
+ it.classList.toggle("ok",!!ok);it.classList.toggle("bad",!ok);it.querySelector(".fb").textContent=ok?"✓":"✗"}
+let VL=[],V=null,V2=null,RT=.9;
+const vs=document.getElementById("vs");
+function setV(){V=VL[+vs.value]||null;V2=VL.find(x=>x!==V&&x.lang==V?.lang)||V}
+function lv(){if(!window.speechSynthesis)return;const all=speechSynthesis.getVoices();let v=all.filter(x=>/^en[-_]US$/i.test(x.lang));if(!v.length)v=all.filter(x=>/^en/i.test(x.lang));if(!v.length)return;
+ const cur=vs.value;VL=v;vs.innerHTML=v.map((x,i)=>`<option value="${i}">${x.name}</option>`).join("");
+ const pf=v.findIndex(x=>/Google US English|Samantha|Aria|Jenny|Ava|Allison|Zira/i.test(x.name));vs.value=cur||String(pf<0?0:pf);setV()}
+if(window.speechSynthesis){lv();speechSynthesis.onvoiceschanged=lv}else vs.innerHTML="<option>Chưa hỗ trợ</option>";
+vs.onchange=setV;document.getElementById("rt").onchange=e=>RT=+e.target.value;
+document.getElementById("sv").onchange=e=>{document.body.classList.toggle("sv",e.target.checked);document.querySelectorAll(".vi").forEach(v=>v.classList.remove("on","off"))};
+function say(L){if(!window.speechSynthesis){alert("Trình duyệt này chưa hỗ trợ giọng đọc.");return}speechSynthesis.cancel();
+ setTimeout(()=>L.forEach(([t,r])=>{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const v=r?(V2||V):V;if(v)u.voice=v;u.rate=RT;u.pitch=r?.85:1;speechSynthesis.speak(u)}),60)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.classList;
+ if(c.contains("sp"))say([[b.dataset.s,0]]);
+ else if(c.contains("pb"))say(S[b.dataset.p]);
+ else if(c.contains("tv")){const v=b.nextElementSibling,s=getComputedStyle(v).display!="none";v.classList.toggle("on",!s);v.classList.toggle("off",s)}
+ else if(c.contains("tg")){const r=b.parentNode.querySelector(".rev");r.classList.toggle("show")}
+ else if(b.dataset.act){const ex=b.closest(".ex"),its=[...ex.querySelectorAll(".it")],a=b.dataset.act;
+  if(a=="chk")its.forEach(chk);
+  if(a=="rev"){const f=!ex.dataset.sh;ex.dataset.sh=f?"1":"";ex.querySelectorAll(".rev").forEach(r=>r.classList.toggle("show",f))}
+  if(a=="rst"){ex.querySelectorAll("input.in,textarea,select").forEach(i=>i.value="");ex.querySelectorAll("input:checked").forEach(i=>i.checked=false);its.forEach(i=>{i.classList.remove("ok","bad");i.querySelector(".fb")&&(i.querySelector(".fb").textContent="")});ex.querySelectorAll(".rev").forEach(r=>r.classList.remove("show"));ex.dataset.sh=""}}
+});
+</script>
+</body>
+</html>
